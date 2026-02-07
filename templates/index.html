@@ -1,84 +1,43 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Danh sách sản phẩm Lazada</title>
-
+    <title>Sản phẩm Lazada & Tiki</title>
     <style>
-        /* CSS định dạng giao diện */
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-        }
-
+        body { font-family: Arial; }
         .container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
         }
-
-        .product {
+        .card {
             border: 1px solid #ddd;
             padding: 10px;
-            margin: 10px;
-            width: 200px;
-            text-align: left;
         }
-
-        .product img {
+        img {
             width: 100%;
-            height: auto;
+            height: 200px;
+            object-fit: contain;
         }
-
-        .product h3 {
-            font-size: 16px;
-            margin: 5px 0;
-        }
-
-        .product p {
-            color: red;
-            font-weight: bold;
-        }
-
-        .product a {
-            text-decoration: none;
-            color: blue;
-            font-size: 14px;
-        }
+        .price { color: red; font-weight: bold; }
+        .source { color: green; }
     </style>
 </head>
-
 <body>
-    <h1>Sản phẩm Lazada</h1>
 
-    <!-- Container hiển thị nhiều sản phẩm -->
-    <div class="container">
+<h1>Sản phẩm Lazada & Tiki</h1>
 
-        <!-- Vòng lặp nhận dữ liệu từ Python -->
-        {% for product in products %}
-        
-        <!-- Mỗi sản phẩm là 1 box -->
-        <div class="product">
-
-            <!-- Hiển thị ảnh sản phẩm -->
-            <img src="{{ product.img }}" alt="{{ product.title }}">
-
-            <!-- Hiển thị tên sản phẩm -->
-            <h3>{{ product.title }}</h3>
-
-            <!-- Hiển thị giá sản phẩm -->
-            <p>Giá: {{ product.price }}</p>
-
-            <!-- Gắn link tới sản phẩm thật trên Lazada -->
-            <a href="{{ product.link }}" target="_blank">Xem ngay</a>
-
-        </div>
-        <!-- Kết thúc vòng lặp -->
-        {% endfor %}
-
+<div class="container">
+    {% for p in products %}
+    <div class="card">
+        <img src="{{ p.img }}">
+        <h4>{{ p.title }}</h4>
+        <p class="price">Giá: {{ p.price }}</p>
+        <p class="source">Nguồn: {{ p.source }}</p>
+        <a href="{{ p.link }}" target="_blank">Xem ngay</a>
     </div>
-</body>
+    {% endfor %}
+</div>
 
+</body>
 </html>
